@@ -4,10 +4,11 @@
 // Elements inside the same data-reveal-group play as one sequence when the
 // group scrolls into view. An element outside any group plays on its own.
 //
-// Every effect enters from below:
+// Effects (all but "type" enter from below):
 //   "up"       fades in while rising
 //   "stagger"  its children rise one after another
 //   "words"    each word rises from behind a mask (for headings)
+//   "type"     letters appear one by one behind a blinking caret
 //   "image"    wipes up from the bottom edge while the image settles from a zoom
 //
 // delay: seconds after the previous element of its group starts. For the first
@@ -21,6 +22,7 @@ export const motion = {
   stagger: {
     words: 0.08, // between words of a "words" reveal
     items: 0.1, // between children of a "stagger" reveal
+    letters: 0.08, // between letters of a "type" reveal
   },
 };
 
@@ -34,7 +36,7 @@ export const smoothScroll = {
 
 export const reveals = {
   "hero-title": { effect: "words", delay: 0.2 },
-  "hero-cta": { effect: "up", delay: 0.5 },
+  "hero-role": { effect: "type", delay: 0.9 },
 
   "section-label": { effect: "up" },
   "section-intro": { effect: "words", delay: 0.2 },
