@@ -41,6 +41,26 @@ function createEffects(motion) {
       gsap.set(el, { autoAlpha: 1 });
     },
 
+    // Letters keep their place while hidden, so the line doesn't shift.
+    type(tl, el, position) {
+      const { chars } = SplitText.create(el, { type: "words,chars" });
+      const typing = gsap.timeline();
+      chars.forEach((char, i) => {
+        typing.call(
+          () => {
+            chars[i - 1]?.classList.remove("type-caret");
+            char.classList.add("type-caret");
+            char.style.visibility = "visible";
+          },
+          null,
+          i * motion.stagger.letters,
+        );
+      });
+      gsap.set(chars, { visibility: "hidden" });
+      gsap.set(el, { autoAlpha: 1 });
+      tl.add(typing, position);
+    },
+
     image(tl, el, position) {
       tl.fromTo(
         el,
