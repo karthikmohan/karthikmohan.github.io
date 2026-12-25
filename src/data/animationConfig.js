@@ -9,7 +9,6 @@
 //   "stagger"  its children rise one after another
 //   "words"    each word rises from behind a mask (for headings)
 //   "type"     letters appear one by one behind a blinking caret
-//   "image"    wipes up from the bottom edge while the image settles from a zoom
 //
 // delay: seconds after the previous element of its group starts. For the first
 // element of a group, seconds after the group enters the viewport.
@@ -41,7 +40,6 @@ export const reveals = {
   "section-label": { effect: "up" },
   "section-intro": { effect: "words", delay: 0.2 },
 
-  "about-image": { effect: "image" },
   "about-text": { effect: "stagger", delay: 0.3 },
 
   "list-item": { effect: "up" },
