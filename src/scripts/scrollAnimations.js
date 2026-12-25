@@ -60,18 +60,6 @@ function createEffects(motion) {
       gsap.set(el, { autoAlpha: 1 });
       tl.add(typing, position);
     },
-
-    image(tl, el, position) {
-      tl.fromTo(
-        el,
-        { clipPath: "inset(100% 0% 0% 0%)" },
-        { clipPath: "inset(0% 0% 0% 0%)", clearProps: "clipPath" },
-        position,
-      );
-      const img = el.querySelector("img");
-      if (img) tl.from(img, { scale: 1.2, clearProps: "transform" }, "<");
-      gsap.set(el, { autoAlpha: 1 });
-    },
   };
 }
 
