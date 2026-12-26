@@ -1,0 +1,43 @@
+// Android's hidden developer mode: seven taps on the footer's copyright line
+// turn on "Show layout bounds". One more tap turns it off.
+const TAPS = 7;
+const TOAST_MS = 2000;
+
+export default function initEasterEggs() {
+  const trigger = document.getElementById("build-number");
+  const toast = document.getElementById("toast");
+  const root = document.documentElement;
+  let taps = 0;
+  let timer;
+
+  function showToast(text) {
+    toast.textContent = text;
+    toast.classList.remove("opacity-0");
+    clearTimeout(timer);
+    timer = setTimeout(() => toast.classList.add("opacity-0"), TOAST_MS);
+  }
+
+  trigger.addEventListener("click", () => {
+    if (root.classList.contains("layout-bounds")) {
+      root.classList.remove("layout-bounds");
+      taps = 0;
+      showToast("Developer mode is off.");
+      return;
+    }
+
+    taps += 1;
+    const left = TAPS - taps;
+    if (left === 0) {
+      root.classList.add("layout-bounds");
+      showToast("You are now a developer!");
+    } else if (left <= 3) {
+      showToast(
+        `You are now ${left} ${left === 1 ? "step" : "steps"} away from being a developer.`,
+      );
+    }
+  });
+
+  console.log(
+    "Hello, fellow engineer.\nAndroid people know what to do: tap the copyright line seven times.",
+  );
+}

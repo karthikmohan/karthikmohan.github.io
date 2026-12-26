@@ -101,6 +101,11 @@
     outline-offset: 4px;
   }
 
+  /* "Show layout bounds" easter egg (easterEggs.js). Never beats the focus ring. */
+  :where(.layout-bounds body *) {
+    outline: 1px solid #ff2d78;
+  }
+
   /* Focus ring stays visible on the dark sections. */
   .on-dark :focus-visible {
     outline-color: var(--color-paper);
