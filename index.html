@@ -59,8 +59,8 @@
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500&display=swap"
     />
-    <script type="module" crossorigin src="/assets/index-CEtxQnFV.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-DfX4aEIY.css">
+    <script type="module" crossorigin src="/assets/index-dKqDnNno.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-DaZwghkj.css">
   </head>
 
   <body class="bg-paper font-sans text-ink antialiased md:text-lg" id="top">
@@ -537,7 +537,12 @@
       <div
         class="mx-auto flex max-w-7xl flex-col gap-8 border-t border-paper/15 pt-8 md:flex-row md:items-center md:justify-between"
       >
-        <p class="text-sm text-paper/60">© 2026 Karthik Mohan</p>
+        <p
+          id="build-number"
+          class="touch-manipulation text-sm text-paper/60 select-none"
+        >
+          © 2026 Karthik Mohan
+        </p>
 
         <div class="flex items-center gap-2">
           <ul class="flex gap-1">
@@ -603,5 +608,12 @@
       </div>
     </footer>
     <!-- /END Footer Section -->
+
+    <!-- Message shown by src/scripts/easterEggs.js -->
+    <div
+      id="toast"
+      role="status"
+      class="pointer-events-none fixed inset-x-6 bottom-40 z-10 mx-auto w-fit rounded-full border border-line bg-paper px-5 py-3 text-center text-sm text-ink opacity-0 transition-opacity md:bottom-24"
+    ></div>
   </body>
 </html>
