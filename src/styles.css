@@ -23,6 +23,22 @@
   --ease-out-expo: cubic-bezier(0.19, 1, 0.22, 1);
 }
 
+/* Dark mode, following the visitor's device setting. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-paper: #111111;
+    --color-ink: #f4f4f1;
+    --color-muted: #a3a39d;
+    --color-line: #333330;
+  }
+
+  /* The dark sections stay dark, one shade lighter than the page. */
+  .on-dark {
+    --color-paper: #f4f4f1;
+    --color-ink: #1d1d1b;
+  }
+}
+
 /* Underline that draws in from the left on hover and leaves to the right. */
 @utility link-underline {
   background-image: linear-gradient(currentColor, currentColor);
@@ -40,6 +56,7 @@
 
 @layer base {
   html {
+    color-scheme: light dark;
     scroll-behavior: smooth;
     scrollbar-color: var(--color-line) var(--color-paper);
   }
