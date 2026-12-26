@@ -3,19 +3,20 @@
 const TAPS = 7;
 const TOAST_MS = 2000;
 
+let toastTimer;
+
+export function showToast(text) {
+  const toast = document.getElementById("toast");
+  toast.textContent = text;
+  toast.classList.remove("opacity-0");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.classList.add("opacity-0"), TOAST_MS);
+}
+
 export default function initEasterEggs() {
   const trigger = document.getElementById("build-number");
-  const toast = document.getElementById("toast");
   const root = document.documentElement;
   let taps = 0;
-  let timer;
-
-  function showToast(text) {
-    toast.textContent = text;
-    toast.classList.remove("opacity-0");
-    clearTimeout(timer);
-    timer = setTimeout(() => toast.classList.add("opacity-0"), TOAST_MS);
-  }
 
   trigger.addEventListener("click", () => {
     if (root.classList.contains("layout-bounds")) {
