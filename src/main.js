@@ -8,3 +8,5 @@ document.fonts.ready.then(() =>
 );
 
 initEasterEggs();
+
+document.getElementById("year").textContent = new Date().getFullYear();
