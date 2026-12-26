@@ -38,6 +38,6 @@ export default function initEasterEggs() {
   });
 
   console.log(
-    "Hello, fellow engineer.\nAndroid people know what to do: tap the copyright line seven times.",
+    "Hello, fellow engineer.\nAndroid people know what to do: tap the copyright line seven times.\n\nPrefer cryptography? This is Vigenère, and the key is the platform I build for:\nIS BFI KDN EHRR BKIF, ZV GPRUYG KOTN. EZDZZ UH WVWY HPH SHEASKW CHSTOSH.",
   );
 }
