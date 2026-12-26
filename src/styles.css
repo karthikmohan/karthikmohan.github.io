@@ -1,4 +1,6 @@
 @import "tailwindcss";
+@import "@fontsource/inter-tight/latin-400.css";
+@import "@fontsource/inter-tight/latin-500.css";
 
 /* Design tokens: change colors, fonts and type sizes here. */
 @theme {

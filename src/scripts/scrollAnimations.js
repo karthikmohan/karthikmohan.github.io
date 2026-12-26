@@ -32,18 +32,27 @@ function createEffects(motion) {
         type: "words",
         mask: "words",
         wordsClass: "split-word",
+        aria: "none", // its aria-label isn't allowed on <p> and <span>
       });
       tl.from(
         split.words,
-        { yPercent: MASK_OFFSET, stagger: motion.stagger.words },
+        {
+          yPercent: MASK_OFFSET,
+          stagger: motion.stagger.words,
+          onComplete: () => split.revert(), // back to plain text
+        },
         position,
       );
       gsap.set(el, { autoAlpha: 1 });
     },
 
-    // Letters keep their place while hidden, so the line doesn't shift.
+    // Letters keep their place while hidden, so the line doesn't shift. The
+    // parent needs an aria-label, or it is read letter by letter.
     type(tl, el, position) {
-      const { chars } = SplitText.create(el, { type: "words,chars" });
+      const { chars } = SplitText.create(el, {
+        type: "words,chars",
+        aria: "none",
+      });
       const typing = gsap.timeline();
       chars.forEach((char, i) => {
         typing.call(
